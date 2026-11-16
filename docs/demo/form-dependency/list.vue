@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ProForm, ProFormDependency, ProFormField, ProFormList } from 'pro-element-plus'
+import { ProForm, ProFormDependency, ProFormField, ProFormList } from '@yang-labs/pro-element-plus'
 
 type RuleKind = 'number' | 'text' | 'time'
 

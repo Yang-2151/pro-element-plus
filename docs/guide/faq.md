@@ -2,11 +2,11 @@
 
 ## 安装与引入
 
-**Q：`Cannot find module 'pro-element-plus/style.css'`**
+**Q：`Cannot find module '@yang-labs/pro-element-plus/style.css'`**
 产物里的样式文件名固定为 `dist/style.css`，通过 `exports` 映射暴露为 `./style.css`。如果用的是 `< 0.1.0` 的旧包或自己搭的 CDN 版本，请确认文件确实存在；本地开发时先跑 `pnpm build`。
 
 **Q：样式有了但颜色不对 / 组件是裸的**
-`pro-element-plus/style.css` 依赖 Element Plus 的 CSS 变量。必须在 `element-plus/dist/index.css` **之后**引入。
+`@yang-labs/pro-element-plus/style.css` 依赖 Element Plus 的 CSS 变量。必须在 `element-plus/dist/index.css` **之后**引入。
 
 **Q：`element-plus` 能不能不装在 dependencies？**
 不能。它是 `peerDependency`，ProElement 不打包它。你的应用必须自己安装并注册（`app.use(ElementPlus)` 或按需引入）。
@@ -74,7 +74,7 @@ Element Plus 校验失败时不会触发 `finish`，会触发 `finishFailed`。�
 `sideEffects` 里已声明 CSS，一次引入即可；按组件拆 CSS 会让 Vite 5 的库模式产物不稳定，收益不抵成本。
 
 **Q：如何只打包用到的组件？**
-用具名导入（`import { ProTable } from 'pro-element-plus'`），JS 侧是 ESM + `sideEffects` 声明，能被正常 tree-shake；CSS 目前是整体引入。
+用具名导入（`import { ProTable } from '@yang-labs/pro-element-plus'`），JS 侧是 ESM + `sideEffects` 声明，能被正常 tree-shake；CSS 目前是整体引入。
 
 **Q：版本策略？**
 跟随 semver。`0.x` 期间允许在不 bump major 的情况下调整 schema 细节，每次破坏性变更都会在[更新日志](../changelog)里标注。

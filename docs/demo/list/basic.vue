@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h } from 'vue'
 import { ElButton, ElMessage, ElTag } from 'element-plus'
-import { ProList } from 'pro-element-plus'
-import type { ProColumns, ProListToolbarConfig, ProTableRequest } from 'pro-element-plus'
+import { ProList } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProListToolbarConfig, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 /** 头像字段是字符串时按图片地址渲染，这里用 data URI 生成色块，示例不依赖外链。 */
 function chip(letter: string, color: string) {

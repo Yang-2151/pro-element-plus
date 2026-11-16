@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref } from 'vue'
 import { ElButton, ElMessage, ElSpace } from 'element-plus'
-import { ProForm, ProFormText } from 'pro-element-plus'
-import type { ProFormSubmitterProps } from 'pro-element-plus'
+import { ProForm, ProFormText } from '@yang-labs/pro-element-plus'
+import type { ProFormSubmitterProps } from '@yang-labs/pro-element-plus'
 
 const form = ref<Record<string, any>>({})
 const busy = ref(false)

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref } from 'vue'
 import { ElButton, ElMessage, ElSpace } from 'element-plus'
-import { EditableProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableActionType, ProTableRowKey } from 'pro-element-plus'
+import { EditableProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableActionType, ProTableRowKey } from '@yang-labs/pro-element-plus'
 
 const rows = ref([
   { id: 1, name: '登录设备指纹', owner: '李明', limit: 3 },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableRequest } from 'pro-element-plus'
+import { ProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '部门 / 任务', dataIndex: 'name', width: 180 },

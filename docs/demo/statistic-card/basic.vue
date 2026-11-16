@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Statistic, StatisticCard } from 'pro-element-plus'
+import { Statistic, StatisticCard } from '@yang-labs/pro-element-plus'
 
 const precision = ref(2)
 const loading = ref(false)

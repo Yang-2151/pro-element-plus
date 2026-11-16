@@ -1,5 +1,5 @@
 {
-  "name": "pro-element-plus",
+  "name": "@yang-labs/pro-element-plus",
   "version": "0.1.0",
   "description": "Page-level Vue 3 components built on Element Plus, in the spirit of Ant Design ProComponents.",
   "keywords": [
@@ -48,7 +48,8 @@
     "node": ">=18.0.0"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "scripts": {
     "dev": "vite --config playground/vite.config.ts",

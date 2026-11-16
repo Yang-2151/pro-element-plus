@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, reactive, ref } from 'vue'
 import { ElButton, ElTag } from 'element-plus'
-import { LightFilter } from 'pro-element-plus'
-import type { ProColumns, ProSchema } from 'pro-element-plus'
+import { LightFilter } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProSchema } from '@yang-labs/pro-element-plus'
 
 /** LightFilter expose 出来的三个成员。 */
 type LightFilterHandle = {

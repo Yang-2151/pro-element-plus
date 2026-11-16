@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h, ref, type VNodeChild } from 'vue'
 import { ElSwitch, ElTag } from 'element-plus'
-import { ProForm, ProFormDate, ProFormDigit, ProFormSelect, ProFormText } from 'pro-element-plus'
+import { ProForm, ProFormDate, ProFormDigit, ProFormSelect, ProFormText } from '@yang-labs/pro-element-plus'
 
 const levels = { P0: 'P0 阻断', P1: 'P1 严重', P2: 'P2 一般' }
 const profile = ref<Record<string, any>>({ name: '陈周', level: 'P1', quota: 860, joinAt: '2026-03-18' })

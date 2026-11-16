@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElButton } from 'element-plus'
-import { ProForm, ProFormField, ProFormList } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProForm, ProFormField, ProFormList } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 // 行内字段仍是一份普通 columns，dataIndex 相对每一行，最终写进 contacts[i].字段。
 const rowColumns: ProColumns = [

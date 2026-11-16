@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { LightFilter } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { LightFilter } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 // 只有「能筛」的列会进轻量条：textarea / option / index 这类被 searchColumnsOf 直接丢掉。
 const columns: ProColumns = [

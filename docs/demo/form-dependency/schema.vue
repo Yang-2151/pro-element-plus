@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h, type VNodeChild } from 'vue'
-import { ProForm, ProFormDependency, ProFormField } from 'pro-element-plus'
-import type { ProColumns, ProFormInstance } from 'pro-element-plus'
+import { ProForm, ProFormDependency, ProFormField } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProFormInstance } from '@yang-labs/pro-element-plus'
 
 // columns 形态：字段是否必填 / 是否可用，交给字段自己的 formItemProps、fieldProps 函数，
 // 这两个函数拿到的是整份根 model，因此能读到依赖项。

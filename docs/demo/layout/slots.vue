@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h, ref, type VNodeChild } from 'vue'
-import { ProLayout } from 'pro-element-plus'
-import type { MenuDataItem, ProLayoutRenderProps } from 'pro-element-plus'
+import { ProLayout } from '@yang-labs/pro-element-plus'
+import type { MenuDataItem, ProLayoutRenderProps } from '@yang-labs/pro-element-plus'
 
 const menuData: MenuDataItem[] = [
   { path: '/home', name: '工作台', icon: 'HomeFilled' },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProSkeleton } from 'pro-element-plus'
-import type { ProSkeletonSize } from 'pro-element-plus'
+import { ProSkeleton } from '@yang-labs/pro-element-plus'
+import type { ProSkeletonSize } from '@yang-labs/pro-element-plus'
 
 const rows = ref(4)
 const columns = ref(4)

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { PageContainer, ProLayout } from 'pro-element-plus'
-import type { MenuDataItem } from 'pro-element-plus'
+import { PageContainer, ProLayout } from '@yang-labs/pro-element-plus'
+import type { MenuDataItem } from '@yang-labs/pro-element-plus'
 
 const menuData: MenuDataItem[] = [
   { path: '/welcome', name: '欢迎', icon: 'HomeFilled' },

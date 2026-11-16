@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref, type VNode } from 'vue'
 import { ElButton } from 'element-plus'
-import { ModalForm } from 'pro-element-plus'
-import type { ProColumns, ProFormLayoutType, ProFormSubmitterProps } from 'pro-element-plus'
+import { ModalForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProFormLayoutType, ProFormSubmitterProps } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '商品名称', dataIndex: 'name' },

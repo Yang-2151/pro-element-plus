@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { StatisticCard, StatisticCardGroup } from 'pro-element-plus'
+import { StatisticCard, StatisticCardGroup } from '@yang-labs/pro-element-plus'
 
 const overview = [
   { title: '总订单', value: 20481, suffix: '单' },

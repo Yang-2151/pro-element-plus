@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElButton, ElMessage, ElTag } from 'element-plus'
-import { StepsForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { StepsForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const firstColumns: ProColumns = [{ title: '申请编号', dataIndex: 'code', valueType: 'text', formItemProps: { required: true } }]
 const secondColumns: ProColumns = [{ title: '申请人', dataIndex: 'applicant', valueType: 'text', formItemProps: { required: true } }]

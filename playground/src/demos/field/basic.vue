@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProField } from 'pro-element-plus'
+import { ProField } from '@yang-labs/pro-element-plus'
 
 const percent = ref(0.42)
 const status = ref<'success' | 'error'>('success')
@@ -23,7 +23,7 @@ const statusEnum = {
       <div>dateTimeRange: <ProField value-type="dateTimeRange" :value="['2026-11-01 09:00:00', '2026-11-09 18:30:00']" /></div>
       <div>status: <ProField value-type="status" :value="status" :value-enum="statusEnum" /></div>
       <div>progress: <ProField value-type="progress" :value="72" /></div>
-      <div>code: <ProField value-type="code" value="npm i pro-element-plus" /></div>
+      <div>code: <ProField value-type="code" value="npm i @yang-labs/pro-element-plus" /></div>
       <div>empty: <ProField value-type="text" :value="undefined" /></div>
       <div>
         edit percent:

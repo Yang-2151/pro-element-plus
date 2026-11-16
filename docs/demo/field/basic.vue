@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProField } from 'pro-element-plus'
+import { ProField } from '@yang-labs/pro-element-plus'
 
 const empty = ref<string | undefined>(undefined)
 </script>

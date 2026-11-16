@@ -19,7 +19,7 @@ export function createBaseConfig(format: 'es' | 'cjs'): UserConfig {
     plugins: [vue()] satisfies PluginOption[],
     resolve: {
       alias: {
-        'pro-element-plus': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
+        '@yang-labs/pro-element-plus': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
       },
     },
     build: {

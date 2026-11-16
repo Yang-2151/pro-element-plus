@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProForm, ProFormDateRange, ProFormText } from 'pro-element-plus'
-import type { ProFormInstance } from 'pro-element-plus'
+import { ProForm, ProFormDateRange, ProFormText } from '@yang-labs/pro-element-plus'
+import type { ProFormInstance } from '@yang-labs/pro-element-plus'
 
 const formRef = ref<ProFormInstance>()
 const output = ref('{}')

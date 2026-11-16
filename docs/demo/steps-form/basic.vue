@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProFormField, StepsForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProFormField, StepsForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 // 第一步：schema 驱动，columns 与 ProForm 的 columns 是同一份契约。
 const accountColumns: ProColumns = [

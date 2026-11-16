@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, h, ref, type VNodeChild } from 'vue'
-import { ProForm, ProFormField, ProFormList } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProForm, ProFormField, ProFormList } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const quota = ref<number>(100)
 const items = ref<Array<Record<string, any>>>([{ owner: '李明', amount: 40 }])

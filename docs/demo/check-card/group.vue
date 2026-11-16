@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CheckCard, CheckCardGroup } from 'pro-element-plus'
+import { CheckCard, CheckCardGroup } from '@yang-labs/pro-element-plus'
 
 const region = ref<string | number>('cn-hangzhou')
 const tags = ref<Array<string | number>>(['prod'])

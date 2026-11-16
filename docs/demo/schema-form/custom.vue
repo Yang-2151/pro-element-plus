@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref } from 'vue'
 import { ElInputNumber, ElSwitch, ElTag } from 'element-plus'
-import { ProForm, ProFormDigit, ProFormField } from 'pro-element-plus'
-import type { ProColumns, ProSchema } from 'pro-element-plus'
+import { ProForm, ProFormDigit, ProFormField } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProSchema } from '@yang-labs/pro-element-plus'
 
 const statusEnum = { draft: '草稿', online: '生效中', offline: '已下线' }
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { QueryFilter } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { QueryFilter } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 // order 越大越靠前；valueType 决定表单里的控件，也决定提交值的序列化方式。
 const columns: ProColumns = [

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const channels = { sms: '短信', inbox: '站内信', mail: '邮件' }
 

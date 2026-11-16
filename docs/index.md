@@ -17,7 +17,7 @@ hero:
       link: /components/table
     - theme: alt
       text: npm
-      link: https://www.npmjs.com/package/pro-element-plus
+      link: https://www.npmjs.com/package/@yang-labs/pro-element-plus
 
 features:
   - title: valueType 一处声明

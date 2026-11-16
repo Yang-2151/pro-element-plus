@@ -2,8 +2,8 @@
 import { h, ref } from 'vue'
 import { ElButton, ElIcon, ElMessage, ElTag } from 'element-plus'
 import { Download, Plus } from '@element-plus/icons-vue'
-import { ProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableActionType } from 'pro-element-plus'
+import { ProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableActionType } from '@yang-labs/pro-element-plus'
 
 const rows = ref(
   Array.from({ length: 8 }, (_, i) => ({

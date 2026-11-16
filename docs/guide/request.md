@@ -72,7 +72,7 @@ axios.get('/api/list', { signal })   // axios >= 0.22
 ```vue
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { ProTable, type ProTableActionType } from 'pro-element-plus'
+import { ProTable, type ProTableActionType } from '@yang-labs/pro-element-plus'
 
 const actionRef = ref<ProTableActionType>()
 onMounted(() => actionRef.value?.reload({ page: 1 }))
@@ -95,7 +95,7 @@ onMounted(() => actionRef.value?.reload({ page: 1 }))
 
 ```vue
 <script setup lang="ts">
-import { provideRequestCache } from 'pro-element-plus'
+import { provideRequestCache } from '@yang-labs/pro-element-plus'
 provideRequestCache()
 </script>
 ```

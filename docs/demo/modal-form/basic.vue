@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref } from 'vue'
 import { ElButton, ElMessage } from 'element-plus'
-import { ModalForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ModalForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '应用名称', dataIndex: 'name', formItemProps: { required: true } },

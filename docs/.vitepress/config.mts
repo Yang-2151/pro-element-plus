@@ -22,12 +22,16 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        'pro-element-plus': fileURLToPath(new URL('../../src/index.ts', import.meta.url)),
+        '@yang-labs/pro-element-plus': fileURLToPath(new URL('../../src/index.ts', import.meta.url)),
         '@src': fileURLToPath(new URL('../../src/', import.meta.url)),
       },
     },
     optimizeDeps: {
       include: ['element-plus', '@element-plus/icons-vue'],
+    },
+    server: {
+      // README and the docs promise a fixed port, so dev does not fall back to 5173 silently.
+      port: 5200,
     },
   },
   themeConfig: {
@@ -36,7 +40,7 @@ export default defineConfig({
       { text: '指南', link: '/guide/intro', activeMatch: '/guide/' },
       { text: '组件', link: '/components/table', activeMatch: '/components/' },
       { text: '更新日志', link: '/changelog' },
-      { text: 'npm', link: 'https://www.npmjs.com/package/pro-element-plus' },
+      { text: 'npm', link: 'https://www.npmjs.com/package/@yang-labs/pro-element-plus' },
     ],
     sidebar: {
       '/guide/': [

@@ -44,16 +44,16 @@ jobs:
           mkdir -p /tmp/consumer && cd /tmp/consumer
           npm init -y >/dev/null
           npm install --no-audit --no-fund vue@3 element-plus >/dev/null
-          npm install --no-audit --no-fund /tmp/pro-element-plus-*.tgz >/dev/null
+          npm install --no-audit --no-fund /tmp/yang-labs-pro-element-plus-*.tgz >/dev/null
           node -e "
-            const m = require('pro-element-plus');
+            const m = require('@yang-labs/pro-element-plus');
             const names = Object.keys(m);
             if (!names.includes('ProTable')) throw new Error('ProTable missing from CJS entry');
             if (!names.includes('install')) throw new Error('install() missing');
             console.log('CJS entry exports', names.length, 'symbols');
           "
           node --input-type=module -e "
-            import * as m from 'pro-element-plus';
+            import * as m from '@yang-labs/pro-element-plus';
             console.log('ESM entry exports', Object.keys(m).length, 'symbols');
           "
 

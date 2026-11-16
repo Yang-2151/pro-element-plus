@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { ProField } from 'pro-element-plus'
+import { ProField } from '@yang-labs/pro-element-plus'
 
 const form = reactive({
   name: 'ProElement',

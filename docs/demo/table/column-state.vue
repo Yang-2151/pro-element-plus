@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableColumnsState, ProTableRequest } from 'pro-element-plus'
+import { ProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableColumnsState, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 const allRows = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,

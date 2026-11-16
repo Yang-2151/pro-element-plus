@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { StatisticCard } from 'pro-element-plus'
+import { StatisticCard } from '@yang-labs/pro-element-plus'
 
 const series = [12, 18, 9, 24, 30, 22, 38, 34, 46, 41]
 

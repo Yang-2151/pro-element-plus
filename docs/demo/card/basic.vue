@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProCard } from 'pro-element-plus'
+import { ProCard } from '@yang-labs/pro-element-plus'
 
 const period = ref('7d')
 const periods = [

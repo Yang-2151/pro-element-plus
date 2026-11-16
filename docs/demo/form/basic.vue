@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProForm, ProFormField } from 'pro-element-plus'
+import { ProForm, ProFormField } from '@yang-labs/pro-element-plus'
 
 const levels = { P0: 'P0 阻断', P1: 'P1 严重', P2: 'P2 一般' }
 const nameRules = [{ required: true, message: '请输入规则名称' }]

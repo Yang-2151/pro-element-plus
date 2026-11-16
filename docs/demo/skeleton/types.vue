@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProSkeleton } from 'pro-element-plus'
-import type { ProSkeletonType } from 'pro-element-plus'
+import { ProSkeleton } from '@yang-labs/pro-element-plus'
+import type { ProSkeletonType } from '@yang-labs/pro-element-plus'
 
 const groups: Array<{ type: ProSkeletonType; label: string; rows: number; columns: number }> = [
   { type: 'LIST', label: 'LIST —— 头像 + 两行文字 + 操作位', rows: 3, columns: 4 },

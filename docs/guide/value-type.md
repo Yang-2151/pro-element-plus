@@ -131,7 +131,7 @@ const valueEnum = {
 `valueTypeMap` 除了注册新类型，也可以**部分覆盖**已有类型——它和内置 spec 做浅合并：
 
 ```ts
-import { configProElement } from 'pro-element-plus'
+import { configProElement } from '@yang-labs/pro-element-plus'
 import { zhDate } from './my-formatters'
 
 configProElement({
@@ -147,7 +147,7 @@ configProElement({
 ```vue
 <script setup lang="ts">
 import { h } from 'vue'
-import { ProProvider } from 'pro-element-plus'
+import { ProProvider } from '@yang-labs/pro-element-plus'
 import RateCell from './RateCell.vue'
 
 const valueTypeMap = {

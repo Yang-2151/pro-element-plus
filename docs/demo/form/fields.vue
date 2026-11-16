@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElSlider } from 'element-plus'
-import { ProForm, ProFormField, ProFormItem, ProFormRadioButton, ProFormUploadButton } from 'pro-element-plus'
+import { ProForm, ProFormField, ProFormItem, ProFormRadioButton, ProFormUploadButton } from '@yang-labs/pro-element-plus'
 
 const kinds = { rule: '规则', model: '模型' }
 const channels = { sms: '短信', inbox: '站内信', mail: '邮件' }

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h } from 'vue'
 import { ElButton, ElMessage, ElMessageBox } from 'element-plus'
-import { ProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableRequest } from 'pro-element-plus'
+import { ProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 const allRows: Record<string, any>[] = Array.from({ length: 32 }, (_, i) => ({
   id: `R${1024 + i}`,

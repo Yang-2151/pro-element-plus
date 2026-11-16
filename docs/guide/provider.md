@@ -4,7 +4,7 @@
 
 ```vue
 <script setup lang="ts">
-import { ProProvider, enUS } from 'pro-element-plus'
+import { ProProvider, enUS } from '@yang-labs/pro-element-plus'
 import { myValueType } from './my-value-type'
 </script>
 
@@ -62,7 +62,7 @@ config.value = { ...config.value, locale: enUS }
 在自定义组件里读取当前上下文：
 
 ```ts
-import { useProContext, usePersistence, usePrefixCls } from 'pro-element-plus'
+import { useProContext, usePersistence, usePrefixCls } from '@yang-labs/pro-element-plus'
 
 const ctx = useProContext()      // ComputedRef<ResolvedProContext>
 const storage = usePersistence() // { get, set, remove }

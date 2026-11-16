@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElButton, ElMessage, ElSwitch } from 'element-plus'
-import { DrawerForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { DrawerForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '规则名称', dataIndex: 'name', formItemProps: { required: true } },

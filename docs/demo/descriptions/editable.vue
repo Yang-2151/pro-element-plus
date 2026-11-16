@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProDescriptions } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProDescriptions } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '服务名', dataIndex: 'name', valueType: 'text' },

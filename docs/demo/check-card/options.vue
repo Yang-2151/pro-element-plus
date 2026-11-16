@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h, ref } from 'vue'
-import { CheckCardGroup } from 'pro-element-plus'
-import type { ProCheckCardOption } from 'pro-element-plus'
+import { CheckCardGroup } from '@yang-labs/pro-element-plus'
+import type { ProCheckCardOption } from '@yang-labs/pro-element-plus'
 
 /** avatar / extra / content 允许字符串、VNode 或返回节点的函数；这里用函数避免外链图片。 */
 function chip(text: string, color: string) {

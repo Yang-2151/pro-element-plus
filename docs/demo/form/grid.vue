@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProForm, ProFormDateRange, ProFormSelect, ProFormText, ProFormTextArea } from 'pro-element-plus'
+import { ProForm, ProFormDateRange, ProFormSelect, ProFormText, ProFormTextArea } from '@yang-labs/pro-element-plus'
 
 const regions = { hz: '华东', bj: '华北', sz: '华南' }
 const owners = [

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProList } from 'pro-element-plus'
-import type { ProColumns, ProTableActionType, ProTableRequest, ProTableRowKey, ProTableRowSelectionConfig } from 'pro-element-plus'
+import { ProList } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableActionType, ProTableRequest, ProTableRowKey, ProTableRowSelectionConfig } from '@yang-labs/pro-element-plus'
 
 const allRows = Array.from({ length: 23 }, (_, i) => ({
   id: i + 1,

@@ -30,6 +30,10 @@ function collectExportTargets(spec, trail = []) {
 if (pkg.private) errors.push(`package.json has "private": true — remove it before publishing`)
 else ok('package is not marked private')
 
+const scope = pkg.name.startsWith('@') ? pkg.name.slice(1).split('/')[0] : ''
+if (scope && pkg.publishConfig?.access !== 'public') errors.push(`scoped name needs "publishConfig.access": "public" — npm rejects the publish without it`)
+else if (scope) ok(`${scope} publishes with access: public`)
+
 if (!pkg.license) warnings.push('no "license" field')
 else ok(`license: ${pkg.license}`)
 
@@ -103,6 +107,30 @@ if (!/registry\.npmjs\.org/.test(targetRegistry)) {
   warnings.push(`npm publish would upload to ${targetRegistry}, not the public registry (npm-cli sees ${configuredRegistry})`)
 }
 
+let whoami = ''
+try {
+  whoami = execFileSync('npm', ['whoami', '--registry', targetRegistry], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+} catch {
+  warnings.push(`not logged in to ${targetRegistry} (npm whoami failed) — a local publish needs auth, CI can go tokenless via npm Trusted Publisher`)
+}
+
+if (scope && whoami) {
+  try {
+    const roster = JSON.parse(
+      execFileSync('npm', ['org', 'ls', scope, '--json', '--registry', targetRegistry], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }),
+    )
+    const role = roster[whoami]
+    if (!role) errors.push(`${whoami} is not a member of the @${scope} org on ${targetRegistry} — the publish would 403`)
+    else if (role !== 'owner' && role !== 'admin') warnings.push(`${whoami} is "${role}" of @${scope}; an owner may have to grant publish rights`)
+    else ok(`${whoami} may publish into @${scope} (role: ${role})`)
+  } catch {
+    warnings.push(`cannot read the @${scope} roster on ${targetRegistry} — verify membership on the npm website`)
+  }
+}
+
 try {
   const meta = JSON.parse(
     execFileSync('npm', ['view', pkg.name, 'versions', 'maintainers', '--json', '--registry', targetRegistry], {
@@ -114,12 +142,6 @@ try {
   const owners = (Array.isArray(meta.maintainers) ? meta.maintainers : [meta.maintainers])
     .filter(Boolean)
     .map((m) => String(m).split('<')[0].trim())
-  let whoami = ''
-  try {
-    whoami = execFileSync('npm', ['whoami', '--registry', targetRegistry], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
-  } catch {
-    // Not logged in yet; ownership cannot be checked, so only the existing-name branch below warns.
-  }
   if (list.includes(pkg.version)) errors.push(`version ${pkg.version} already exists on ${targetRegistry} — bump it first`)
   else if (owners.length && whoami && !owners.includes(whoami)) {
     errors.push(`${pkg.name} belongs to ${owners.join(', ')} on ${targetRegistry} — you cannot publish it; pick another name or file an npm dispute`)

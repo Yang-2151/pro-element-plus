@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { PageLoading, ProSkeleton } from 'pro-element-plus'
+import { PageLoading, ProSkeleton } from '@yang-labs/pro-element-plus'
 
 const rows = [
   { name: '双十一大促', owner: '张三', status: '进行中' },

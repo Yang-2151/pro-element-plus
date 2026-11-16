@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { PageContainer } from 'pro-element-plus'
-import type { PageContainerTabItem } from 'pro-element-plus'
+import { PageContainer } from '@yang-labs/pro-element-plus'
+import type { PageContainerTabItem } from '@yang-labs/pro-element-plus'
 
 const tabList: PageContainerTabItem[] = [
   { key: 'basic', tab: '基础信息', icon: 'User' },

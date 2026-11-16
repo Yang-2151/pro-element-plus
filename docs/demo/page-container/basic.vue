@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { PageContainer } from 'pro-element-plus'
+import { PageContainer } from '@yang-labs/pro-element-plus'
 
 const table = ref([
   { id: 1024, name: '张三', level: '黄金', amount: 12800 },

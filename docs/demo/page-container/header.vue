@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { PageContainer } from 'pro-element-plus'
-import type { BreadcrumbItem } from 'pro-element-plus'
+import { PageContainer } from '@yang-labs/pro-element-plus'
+import type { BreadcrumbItem } from '@yang-labs/pro-element-plus'
 
 const loading = ref(true)
 const breadcrumbSource = ref<'default' | 'custom' | 'off'>('custom')

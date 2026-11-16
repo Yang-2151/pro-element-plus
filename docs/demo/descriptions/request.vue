@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProDescriptions } from 'pro-element-plus'
-import type { ProColumns, ProCoreActionType, ProDescriptionsRequest } from 'pro-element-plus'
+import { ProDescriptions } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProCoreActionType, ProDescriptionsRequest } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '实例', dataIndex: 'name', copyable: true },

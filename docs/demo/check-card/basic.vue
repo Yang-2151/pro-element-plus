@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CheckCard } from 'pro-element-plus'
+import { CheckCard } from '@yang-labs/pro-element-plus'
 
 const storage = ref(true)
 const pure = ref(false)

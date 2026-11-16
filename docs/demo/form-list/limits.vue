@@ -2,8 +2,8 @@
 import { h, ref, type VNodeChild } from 'vue'
 import { ElButton, ElSwitch, ElTag } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
-import { ProForm, ProFormList } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProForm, ProFormList } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const rowColumns: ProColumns = [
   { title: '成员', dataIndex: 'name', valueType: 'text', width: 150, formItemProps: { required: true } },

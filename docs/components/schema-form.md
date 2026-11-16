@@ -117,7 +117,7 @@
 ## 导出的渲染工具
 
 ```ts
-import { renderSchemaColumns, schemaColumnsNode, searchColumnsOf, registerStructuralField, getStructuralField } from 'pro-element-plus'
+import { renderSchemaColumns, schemaColumnsNode, searchColumnsOf, registerStructuralField, getStructuralField } from '@yang-labs/pro-element-plus'
 ```
 
 - `renderSchemaColumns(columns, options)` → `VNode[]`，`options` 是 `{ type, model, colProps, extraProps, depth }`；`model` 是给函数式 `fieldProps` / `formItemProps` / `columns` 求值用的当前 model。

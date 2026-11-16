@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { EditableProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableRequest } from 'pro-element-plus'
+import { EditableProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 const localRows = ref([{ id: 'local-1', name: '本地条目 1', owner: '李明', weight: 8 }])
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElButton, ElMessage } from 'element-plus'
-import { LightFilter } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { LightFilter } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const columns: ProColumns = [
   { title: '名称', dataIndex: 'name' },

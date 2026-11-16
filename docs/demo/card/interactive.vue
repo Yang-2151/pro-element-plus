@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProCard } from 'pro-element-plus'
+import { ProCard } from '@yang-labs/pro-element-plus'
 import { Bell, Download, Share } from '@element-plus/icons-vue'
 
 const collapsed = ref(false)

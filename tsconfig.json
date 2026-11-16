@@ -23,9 +23,9 @@
     "types": ["vite/client", "node"],
     "baseUrl": ".",
     "paths": {
-      "pro-element-plus": ["./src/index.ts"],
+      "@yang-labs/pro-element-plus": ["./src/index.ts"],
       "@src/*": ["./src/*"],
-      "pro-element-plus/*": ["./src/*"]
+      "@yang-labs/pro-element-plus/*": ["./src/*"]
     }
   },
   "include": [

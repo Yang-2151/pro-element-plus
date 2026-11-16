@@ -5,15 +5,15 @@
 一份 schema 同时驱动**表格单元格、查询控件、表单项**：声明 `valueType`，其余交给组件。
 
 ```bash
-pnpm add pro-element-plus element-plus @element-plus/icons-vue
+pnpm add @yang-labs/pro-element-plus element-plus @element-plus/icons-vue
 ```
 
 ```ts
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
-import ProElement from 'pro-element-plus'
-import 'pro-element-plus/style.css'
+import ProElement from '@yang-labs/pro-element-plus'
+import '@yang-labs/pro-element-plus/style.css'
 
 createApp(App).use(ElementPlus).use(ProElement).mount('#app')
 ```
@@ -31,7 +31,7 @@ createApp(App).use(ElementPlus).use(ProElement).mount('#app')
 
 ```vue
 <script setup lang="ts">
-import { ProTable, type ProSchema } from 'pro-element-plus'
+import { ProTable, type ProSchema } from '@yang-labs/pro-element-plus'
 
 const columns: ProSchema[] = [
   { title: '编号', dataIndex: 'no', copyable: true },

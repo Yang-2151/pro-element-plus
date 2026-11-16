@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, reactive, ref } from 'vue'
 import { ElButton, ElSwitch } from 'element-plus'
-import { QueryFilter } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { QueryFilter } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 /** QueryFilter 通过 expose 交出这四个成员。 */
 type QueryFilterHandle = {

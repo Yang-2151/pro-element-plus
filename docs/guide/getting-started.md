@@ -9,15 +9,15 @@ ProElement 要求 **Vue >= 3.4**、**Element Plus >= 2.7**。`vue` 与 `element-
 ::: code-group
 
 ```bash [pnpm]
-pnpm add pro-element-plus element-plus @element-plus/icons-vue
+pnpm add @yang-labs/pro-element-plus element-plus @element-plus/icons-vue
 ```
 
 ```bash [npm]
-npm i pro-element-plus element-plus @element-plus/icons-vue
+npm i @yang-labs/pro-element-plus element-plus @element-plus/icons-vue
 ```
 
 ```bash [yarn]
-yarn add pro-element-plus element-plus @element-plus/icons-vue
+yarn add @yang-labs/pro-element-plus element-plus @element-plus/icons-vue
 ```
 
 :::
@@ -31,8 +31,8 @@ yarn add pro-element-plus element-plus @element-plus/icons-vue
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
-import ProElement from 'pro-element-plus'
-import 'pro-element-plus/style.css'
+import ProElement from '@yang-labs/pro-element-plus'
+import '@yang-labs/pro-element-plus/style.css'
 import App from './App.vue'
 
 createApp(App).use(ElementPlus).use(ProElement).mount('#app')
@@ -41,11 +41,11 @@ createApp(App).use(ElementPlus).use(ProElement).mount('#app')
 `app.use(ProElement)` 会全局注册所有组件。如果你更希望保留 tree-shaking，按需引入具名导出即可，不注册插件也完全可用：
 
 ```ts
-import { ProTable, ProProvider } from 'pro-element-plus'
+import { ProTable, ProProvider } from '@yang-labs/pro-element-plus'
 ```
 
 ::: warning 样式引入顺序
-`pro-element-plus/style.css` 依赖 Element Plus 的 CSS 变量（如 `--el-color-primary`），请在 `element-plus/dist/index.css` **之后**引入。
+`@yang-labs/pro-element-plus/style.css` 依赖 Element Plus 的 CSS 变量（如 `--el-color-primary`），请在 `element-plus/dist/index.css` **之后**引入。
 :::
 
 ## 3. 第一个 ProTable
@@ -54,7 +54,7 @@ import { ProTable, ProProvider } from 'pro-element-plus'
 
 ```vue
 <script setup lang="ts">
-import { ProTable, type ProSchema } from 'pro-element-plus'
+import { ProTable, type ProSchema } from '@yang-labs/pro-element-plus'
 
 const columns: ProSchema[] = [
   { title: '编号', dataIndex: 'no', valueType: 'text', copyable: true },
@@ -103,7 +103,7 @@ Schema 写法适合服务端下发配置：
 
 ```vue
 <script setup lang="ts">
-import { ProForm, type ProSchema } from 'pro-element-plus'
+import { ProForm, type ProSchema } from '@yang-labs/pro-element-plus'
 
 const columns: ProSchema[] = [
   { title: '姓名', dataIndex: 'name', valueType: 'text', formItemProps: { rules: [{ required: true, message: '必填' }] } },
@@ -137,7 +137,7 @@ const columns: ProSchema[] = [
 
 ```vue
 <script setup lang="ts">
-import { ProProvider, enUS } from 'pro-element-plus'
+import { ProProvider, enUS } from '@yang-labs/pro-element-plus'
 </script>
 
 <template>

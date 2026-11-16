@@ -73,7 +73,7 @@ Schema 写法（`columns` 数组）在 Vue 侧反而更常用，因为它同时�
 | `createStyles` / cssinjs | SCSS + CSS 变量（`dist/style.css`） |
 | `<StyleProvider>` | 无对应物，改用 CSS 变量 |
 
-antd 的 cssinjs 运行时没有了——ProElement 是 **CSS 文件**，必须显式 `import 'pro-element-plus/style.css'`。这是 React 项目迁移过来最容易漏的一步。
+antd 的 cssinjs 运行时没有了——ProElement 是 **CSS 文件**，必须显式 `import '@yang-labs/pro-element-plus/style.css'`。这是 React 项目迁移过来最容易漏的一步。
 
 ## 6. 图标
 
@@ -103,4 +103,4 @@ import { PlusOutlined } from '@element-plus/icons-vue'
 2. 再迁移 `request`：签名一致，通常不用改。
 3. 表单最后迁：`onFinish` → `@finish`、`formRef` API 差异最大。
 4. 全局 `ConfigProvider` 换成 `ProProvider` + Element Plus 的 `ConfigProvider`。
-5. 检查 `import 'pro-element-plus/style.css'` 是否已在 `element-plus/dist/index.css` 之后。
+5. 检查 `import '@yang-labs/pro-element-plus/style.css'` 是否已在 `element-plus/dist/index.css` 之后。

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ProLayout } from 'pro-element-plus'
-import type { MenuDataItem, ProMenuConfig } from 'pro-element-plus'
+import { ProLayout } from '@yang-labs/pro-element-plus'
+import type { MenuDataItem, ProMenuConfig } from '@yang-labs/pro-element-plus'
 
 /** 静态兜底树：request 返回前先用它渲染，也是 request 的第二个入参。 */
 const staticMenu: MenuDataItem[] = [{ path: '/welcome', name: '欢迎', icon: 'HomeFilled' }]

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref, type VNodeChild } from 'vue'
 import { ElButton, ElMessage, ElTag } from 'element-plus'
-import { StepsForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { StepsForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const basicColumns: ProColumns = [
   { title: '规则名称', dataIndex: 'name', valueType: 'text', formItemProps: { required: true } },

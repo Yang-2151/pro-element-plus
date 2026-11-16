@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProCard, ProCardDivider, ProCardGroup } from 'pro-element-plus'
+import { ProCard, ProCardDivider, ProCardGroup } from '@yang-labs/pro-element-plus'
 
 const spec = ref<string | number>('ecs.g7.large')
 const specs = [

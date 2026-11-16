@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { ProTable, QueryFilter } from 'pro-element-plus'
-import type { ProColumns, ProTableRequest } from 'pro-element-plus'
+import { ProTable, QueryFilter } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 const allRows = Array.from({ length: 46 }, (_, i) => ({
   id: i + 1,

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ProCard } from 'pro-element-plus'
+import { ProCard } from '@yang-labs/pro-element-plus'
 import { Connection } from '@element-plus/icons-vue'
-import type { ProCardTabItem } from 'pro-element-plus'
+import type { ProCardTabItem } from '@yang-labs/pro-element-plus'
 
 const items = ref<ProCardTabItem[]>([
   { key: 'basic', label: '基础信息' },

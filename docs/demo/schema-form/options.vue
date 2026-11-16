@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ProForm } from 'pro-element-plus'
-import type { ProColumns, ProRequest } from 'pro-element-plus'
+import { ProForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProRequest } from '@yang-labs/pro-element-plus'
 
 const regions = { hz: '华东', bj: '华北', sz: '华南' }
 const staff = [

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { EditableProTable } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { EditableProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const rows = ref([
   { id: 1, name: '同设备多账号', level: 'P0', threshold: 5, owner: '李明', createdAt: '2026-10-11 09:00:00' },

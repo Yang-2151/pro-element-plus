@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      'pro-element-plus': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
+      '@yang-labs/pro-element-plus': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
       '@src': fileURLToPath(new URL('../src/', import.meta.url)),
     },
   },

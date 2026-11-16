@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { h, ref } from 'vue'
 import { ElButton, ElMessage } from 'element-plus'
-import { ProTable } from 'pro-element-plus'
-import type { ProColumns, ProTableRowKey, ProTableRequest } from 'pro-element-plus'
+import { ProTable } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableRowKey, ProTableRequest } from '@yang-labs/pro-element-plus'
 
 type AlertInfo = { selectedRowKeys: ProTableRowKey[]; selectedRows: Record<string, any>[]; onRemoveSelected: () => void }
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, h, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { ProList } from 'pro-element-plus'
-import type { ProColumns, ProTableRequest } from 'pro-element-plus'
+import { ProList } from '@yang-labs/pro-element-plus'
+import type { ProColumns, ProTableRequest } from '@yang-labs/pro-element-plus'
 import type { VNodeChild } from 'vue'
 
 const allRows = [

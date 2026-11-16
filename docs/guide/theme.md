@@ -90,7 +90,7 @@ configProElement({ theme: { prefix: 'acme' } })
 产物只有一个 CSS 文件：
 
 ```ts
-import 'pro-element-plus/style.css'
+import '@yang-labs/pro-element-plus/style.css'
 ```
 
 它不包含 Element Plus 自身的样式，`element-plus/dist/index.css`（或按需引入的样式）需要你自己保证——这也是 `element-plus` 作为 `peerDependency` 的意义。

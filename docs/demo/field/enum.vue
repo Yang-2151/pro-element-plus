@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ProField, type ProValueEnum } from 'pro-element-plus'
+import { ProField, type ProValueEnum } from '@yang-labs/pro-element-plus'
 
 const statusEnum: ProValueEnum = {
   running: { text: '运行中', status: 'Processing' },

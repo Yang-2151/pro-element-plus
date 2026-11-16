@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElButton, ElMessage } from 'element-plus'
-import { ProForm, ProFormDependency, ProFormField } from 'pro-element-plus'
-import type { ProFormInstance } from 'pro-element-plus'
+import { ProForm, ProFormDependency, ProFormField } from '@yang-labs/pro-element-plus'
+import type { ProFormInstance } from '@yang-labs/pro-element-plus'
 
 const keys = ref<string[]>([])
 

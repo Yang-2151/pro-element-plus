@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ProForm } from 'pro-element-plus'
-import type { ProColumns } from 'pro-element-plus'
+import { ProForm } from '@yang-labs/pro-element-plus'
+import type { ProColumns } from '@yang-labs/pro-element-plus'
 
 const templates = { T1: '满 100 减 20', T2: '满 200 减 50' }
 const kinds = { coupon: '优惠券', cash: '现金券' }
