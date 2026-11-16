@@ -1,0 +1,295 @@
+// ProList. One card holds header / alert / items / pager; the search strip sits above it, exactly
+// like ProTable, so the two can sit on the same page without looking related.
+// `--card` renders each item inside its own ProCard in a 24-column grid.
+
+.pro-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pro-gap);
+  color: var(--pro-color-text);
+  font-size: var(--pro-font-size);
+}
+
+.pro-list *,
+.pro-list *::before,
+.pro-list *::after {
+  box-sizing: border-box;
+}
+
+.pro-list__search {
+  padding: var(--pro-padding) var(--pro-padding) 0;
+  background: var(--pro-color-bg);
+  border-radius: var(--pro-radius);
+}
+
+.pro-list__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--pro-padding);
+  background: var(--pro-color-bg);
+  border-radius: var(--pro-radius);
+}
+
+.pro-list--bordered > .pro-list__card,
+.pro-list--bordered .pro-list__search {
+  border: 1px solid var(--pro-color-border-light);
+}
+
+.pro-list--ghost > .pro-list__card,
+.pro-list--ghost .pro-list__search {
+  background: transparent;
+  border: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.pro-list__header-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pro-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pro-gap);
+  min-height: 32px;
+}
+
+.pro-list__header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pro-list__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.pro-list__sub-title {
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+}
+
+.pro-list__header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pro-list__reload-icon {
+  font-size: 16px;
+}
+
+.pro-list__alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  font-size: var(--pro-font-size-sm);
+  color: var(--pro-color-text-secondary);
+  background: var(--pro-color-fill);
+  border-radius: var(--pro-radius);
+}
+
+.pro-list__select-all {
+  padding-left: 4px;
+}
+
+/* ------------------------------------------------------------------ items */
+
+.pro-list__body {
+  min-height: 40px;
+}
+
+.pro-list__items {
+  display: flex;
+  flex-direction: column;
+}
+
+.pro-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--pro-color-border-light);
+  transition: background-color 0.2s;
+}
+
+.pro-list__item:last-child {
+  border-bottom: none;
+}
+
+.pro-list__item.is-clickable {
+  cursor: pointer;
+}
+
+.pro-list__item:hover {
+  background: var(--pro-color-fill);
+}
+
+.pro-list__item.is-selected {
+  background: color-mix(in srgb, var(--pro-color-primary) 8%, transparent);
+}
+
+.pro-list__item-select {
+  padding-top: 2px;
+}
+
+.pro-list__item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pro-list__item--vertical .pro-list__item-main {
+  flex-direction: column;
+}
+
+.pro-list__item-avatar {
+  flex-shrink: 0;
+}
+
+.pro-list__item-avatar .pro-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pro-radius);
+  object-fit: cover;
+}
+
+.pro-list__item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pro-list__item-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pro-list__item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--pro-font-size);
+  font-weight: 500;
+  color: var(--pro-color-text);
+}
+
+.pro-list__item-subtitle {
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+  font-weight: 400;
+}
+
+.pro-list__item-extra {
+  flex-shrink: 0;
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+}
+
+.pro-list__item-description {
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+  line-height: 20px;
+}
+
+.pro-list__item-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 4px;
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+}
+
+.pro-list__item-field {
+  min-width: 0;
+}
+
+.pro-list__item-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--pro-color-primary);
+}
+
+/* ------------------------------------------------------------------ card / grid */
+
+.pro-list__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pro-list__grid-cell {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pro-list__card-item,
+.pro-list__grid-cell > .pro-card {
+  height: 100%;
+}
+
+.pro-list__item--card {
+  padding: 0;
+  border-bottom: none;
+}
+
+.pro-list__item--card:hover {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------------ pager / empty */
+
+.pro-list__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.pro-list__pagination.is-center {
+  justify-content: center;
+}
+
+.pro-list__pagination.is-top {
+  flex-direction: column-reverse;
+}
+
+.pro-list__total {
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+}
+
+.pro-list__more {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.pro-list__empty {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--pro-color-text-placeholder);
+}

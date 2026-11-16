@@ -1,0 +1,337 @@
+// ProTable family. Layout note: the whole widget is a vertical stack — search card, then a card
+// holding toolbar / alert / table / pager. Editing rows render `ElFormItem`s *inside* table cells,
+// so their error text must not grow the row: the item is stripped to the control and the message is
+// absolutely positioned.
+
+.pro-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pro-gap);
+  color: var(--pro-color-text);
+  font-size: var(--pro-font-size);
+}
+
+.pro-table *,
+.pro-table *::before,
+.pro-table *::after {
+  box-sizing: border-box;
+}
+
+.pro-table__search {
+  padding: var(--pro-padding) var(--pro-padding) 0;
+  background: var(--pro-color-bg);
+  border-radius: var(--pro-radius);
+}
+
+.pro-table__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--pro-padding);
+  background: var(--pro-color-bg);
+  border-radius: var(--pro-radius);
+}
+
+.pro-table__card.is-bordered {
+  border: 1px solid var(--pro-color-border-light);
+}
+
+.pro-table__card.is-ghost {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.pro-table--ghost > .pro-table__search {
+  background: transparent;
+}
+
+.pro-table--bordered .pro-table__table {
+  border: 1px solid var(--pro-color-border-light);
+  border-radius: var(--pro-radius);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ toolbar */
+
+.pro-table-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pro-table-toolbar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pro-gap);
+  min-height: 32px;
+}
+
+.pro-table-toolbar--multiple-line .pro-table-toolbar__row {
+  flex-wrap: wrap;
+}
+
+.pro-table-toolbar__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pro-color-text);
+}
+
+.pro-table-toolbar__header {
+  order: -1;
+}
+
+.pro-table-toolbar__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.pro-table-toolbar__search {
+  width: 180px;
+}
+
+.pro-table-toolbar__icon {
+  font-size: 16px;
+}
+
+.pro-table-toolbar__option .el-button.is-link {
+  color: var(--pro-color-text-secondary);
+}
+
+.pro-table-toolbar__option .el-button.is-link:hover {
+  color: var(--pro-color-primary);
+}
+
+.pro-table-toolbar__density-item.is-active {
+  color: var(--pro-color-primary);
+  font-weight: 600;
+}
+
+.pro-table-full-screen {
+  overflow: hidden;
+}
+
+.pro-table.is-full-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  padding: var(--pro-padding);
+  overflow: auto;
+  background: var(--pro-color-bg-page);
+}
+
+/* ------------------------------------------------------------------ selection alert */
+
+.pro-table__alert {
+  display: flex;
+  align-items: center;
+  gap: var(--pro-gap);
+  padding: 6px 12px;
+  font-size: var(--pro-font-size-sm);
+  color: var(--pro-color-text-secondary);
+  background: var(--pro-color-fill);
+  border-radius: var(--pro-radius);
+}
+
+.pro-table__alert-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pro-table__alert-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------------ table body */
+
+.pro-table__table-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pro-table__table .cell {
+  word-break: break-word;
+}
+
+.pro-table__column .pro-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.pro-table__table.is-select-none .el-table__header .el-checkbox {
+  display: none;
+}
+
+/* `sticky`: the header row and — when the pager is visible — the pager stay inside the viewport. */
+.pro-table__table.is-sticky .el-table__header-wrapper .el-table__cell,
+.pro-table__table.is-sticky .el-table__header .el-table__cell {
+  position: sticky;
+  top: var(--pro-table-sticky-header, 0px);
+  z-index: 3;
+  background-color: var(--pro-color-header-bg, var(--el-fill-color-light));
+}
+
+.pro-table__pagination.is-sticky {
+  position: sticky;
+  bottom: var(--pro-table-sticky-scroll, 0px);
+  padding: 4px 0;
+  background-color: var(--pro-color-bg, var(--el-bg-color));
+}
+
+.pro-table__radio .el-radio__label {
+  display: none;
+}
+
+/* Cells that host an editor: the form item is reduced to its control so rows keep their height. */
+.pro-table__edit-form {
+  display: block;
+}
+
+.pro-table__editor-item.el-form-item {
+  position: relative;
+  margin-bottom: 0;
+}
+
+.pro-table__editor-item .el-form-item__content {
+  margin: 0 !important;
+  line-height: normal;
+}
+
+.pro-table__editor-item .el-form-item__error {
+  position: static;
+  padding-top: 2px;
+}
+
+.pro-table__editor {
+  display: block;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ pagination */
+
+.pro-table__pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--pro-gap);
+  flex-wrap: wrap;
+}
+
+.pro-table__pagination.is-center {
+  justify-content: center;
+}
+
+.pro-table__pagination.is-left {
+  justify-content: flex-start;
+}
+
+.pro-table__pagination.is-right {
+  justify-content: flex-end;
+}
+
+.pro-table__total {
+  font-size: var(--pro-font-size-sm);
+  color: var(--pro-color-text-secondary);
+}
+
+/* ------------------------------------------------------------------ column setting panel */
+
+.pro-table-column-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.pro-table-column-setting__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pro-color-border-light);
+}
+
+.pro-table-column-setting__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pro-table-column-setting__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-radius: var(--pro-radius);
+}
+
+.pro-table-column-setting__item:hover {
+  background: var(--pro-color-fill);
+}
+
+.pro-table-column-setting__item.is-disabled {
+  opacity: 0.6;
+}
+
+.pro-table-column-setting__checkbox {
+  flex: 1;
+  min-width: 0;
+}
+
+.pro-table-column-setting__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pro-table-column-setting__item:hover .pro-table-column-setting__actions,
+.pro-table-column-setting__item:focus-within .pro-table-column-setting__actions {
+  opacity: 1;
+}
+
+.pro-table-column-setting__icon {
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------------ EditableProTable */
+
+.pro-editable-table {
+  display: block;
+}
+
+.pro-editable-table__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pro-editable-table__creator {
+  width: 100%;
+  border-style: dashed;
+}
+
+.pro-editable-table__creator-row.is-top {
+  order: -1;
+}
+
+.pro-editable-table__options {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

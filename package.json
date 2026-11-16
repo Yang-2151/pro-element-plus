@@ -1,0 +1,106 @@
+{
+  "name": "pro-element-plus",
+  "version": "0.1.0",
+  "description": "Page-level Vue 3 components built on Element Plus, in the spirit of Ant Design ProComponents.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "element-plus",
+    "procomponents",
+    "admin",
+    "crud",
+    "protable",
+    "proform"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "author": "",
+  "homepage": "https://github.com/Yang-2151/pro-element-plus#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yang-2151/pro-element-plus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yang-2151/pro-element-plus/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.vue"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
+    "build": "node scripts/clean.mjs && pnpm build:es && pnpm build:cjs",
+    "build:es": "vite build --config build/vite.config.es.ts",
+    "build:cjs": "vite build --config build/vite.config.cjs.ts",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "release:check": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && node scripts/check-pkg.mjs",
+    "release": "node scripts/release.mjs",
+    "prepublishOnly": "pnpm run release:check"
+  },
+  "peerDependencies": {
+    "@element-plus/icons-vue": ">=2.3.0",
+    "element-plus": ">=2.7.0",
+    "vue": ">=3.4.0"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.18.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/test-utils": "^2.4.6",
+    "element-plus": "^2.11.4",
+    "eslint": "^9.39.0",
+    "eslint-plugin-vue": "^10.5.0",
+    "globals": "^15.15.0",
+    "jsdom": "^26.1.0",
+    "sass": "^1.89.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.40.0",
+    "vite": "^5.4.20",
+    "vite-plugin-dts": "^4.5.4",
+    "vitepress": "^1.6.4",
+    "vitest": "^2.1.9",
+    "vue": "^3.5.24",
+    "vue-tsc": "^2.2.10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher",
+      "vue-demi"
+    ]
+  }
+}

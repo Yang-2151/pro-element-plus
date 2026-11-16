@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build library
+        run: pnpm build
+
+      - name: Publish gate
+        run: node scripts/check-pkg.mjs
+
+      - name: Smoke-test the packed tarball
+        run: |
+          set -euo pipefail
+          npm pack --pack-destination /tmp
+          mkdir -p /tmp/consumer && cd /tmp/consumer
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund vue@3 element-plus >/dev/null
+          npm install --no-audit --no-fund /tmp/pro-element-plus-*.tgz >/dev/null
+          node -e "
+            const m = require('pro-element-plus');
+            const names = Object.keys(m);
+            if (!names.includes('ProTable')) throw new Error('ProTable missing from CJS entry');
+            if (!names.includes('install')) throw new Error('install() missing');
+            console.log('CJS entry exports', names.length, 'symbols');
+          "
+          node --input-type=module -e "
+            import * as m from 'pro-element-plus';
+            console.log('ESM entry exports', Object.keys(m).length, 'symbols');
+          "
+
+      - name: Build docs
+        run: pnpm docs:build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist

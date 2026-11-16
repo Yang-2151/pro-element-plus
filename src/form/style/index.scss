@@ -1,0 +1,309 @@
+// ProForm family. Element Plus owns the form item metrics, so this file only adds what the
+// containers actually need: the submitter row, the list / group / field-set scaffolding, the
+// QueryFilter action cell, the LightFilter chips and the StepsForm shell.
+
+.pro-form {
+  box-sizing: border-box;
+  color: var(--pro-color-text);
+  font-size: var(--pro-font-size);
+}
+
+.pro-form *,
+.pro-form *::before,
+.pro-form *::after {
+  box-sizing: border-box;
+}
+
+.pro-form.is-hidden {
+  display: none;
+}
+
+.pro-form--bordered {
+  padding: var(--pro-padding);
+  background: var(--pro-color-bg);
+  border: 1px solid var(--pro-color-border-light);
+  border-radius: var(--pro-radius);
+}
+
+// `colon` only makes sense while the label sits beside the control.
+.pro-form--colon:not(.pro-form--vertical):not(.pro-form--top) .el-form-item__label::after {
+  content: ':';
+  margin-inline: 2px 12px;
+}
+
+.pro-form__submitter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.pro-form__submitter--left {
+  justify-content: flex-start;
+}
+
+.pro-form__submitter--right {
+  justify-content: flex-end;
+}
+
+.pro-form-field--secondary .el-form-item__label {
+  color: var(--pro-color-text-secondary);
+}
+
+.pro-form-field__control {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ group / field set */
+
+.pro-form-group__title {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.pro-form-group--depth2,
+.pro-form-group--depth3 {
+  padding-left: var(--pro-padding);
+  border-left: 1px solid var(--pro-color-border-light);
+}
+
+.pro-form-field-set__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.pro-form-field-set__inner .el-form-item {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ form list */
+
+.pro-form-list__title {
+  margin-bottom: 8px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.pro-form-list__item-container > .el-form-item__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.pro-form-list__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--pro-color-border-light);
+  border-radius: var(--pro-radius);
+}
+
+.pro-form-list__item-index {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  color: var(--pro-color-text-secondary);
+  font-size: var(--pro-font-size-sm);
+  line-height: 24px;
+  text-align: center;
+  background: var(--pro-color-fill);
+  border-radius: 50%;
+}
+
+.pro-form-list__item-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  min-width: 0;
+}
+
+.pro-form-list__item-body .el-form-item {
+  margin-bottom: 12px;
+}
+
+.pro-form-list__item-footer {
+  flex: none;
+}
+
+.pro-form-list__actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pro-form-list__action-text {
+  margin-left: 4px;
+}
+
+.pro-form-list__empty {
+  padding: 16px;
+  color: var(--pro-color-text-placeholder);
+  text-align: center;
+  background: var(--pro-color-bg-page);
+  border: 1px dashed var(--pro-color-border);
+  border-radius: var(--pro-radius);
+}
+
+.pro-form-list__inline {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* ------------------------------------------------------------------ dependency / scope */
+
+.pro-form-dependency .el-form-item {
+  margin-bottom: 18px;
+}
+
+.pro-form-dependency__empty {
+  color: var(--pro-color-text-secondary);
+}
+
+/* ------------------------------------------------------------------ QueryFilter */
+
+.pro-query-filter__submitter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  height: 32px;
+  line-height: 32px;
+}
+
+.pro-query-filter__inline-submitter {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.pro-query-filter__collapse .pro-query-filter__icon {
+  margin-left: 2px;
+}
+
+.pro-query-filter__badge {
+  margin-left: 4px;
+}
+
+/* ------------------------------------------------------------------ LightFilter */
+
+.pro-light-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pro-light-filter__item {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 8px;
+  color: var(--pro-color-text);
+  font-size: var(--pro-font-size);
+  background: none;
+  border: none;
+  border-radius: var(--pro-radius);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.pro-light-filter__item:hover {
+  background: var(--pro-color-fill);
+}
+
+.pro-light-filter__label {
+  color: var(--pro-color-text-secondary);
+}
+
+.pro-light-filter__item.is-active .pro-light-filter__label {
+  color: var(--pro-color-text);
+}
+
+.pro-light-filter__placeholder {
+  color: var(--pro-color-text-placeholder);
+}
+
+.pro-light-filter__item.is-changed .pro-light-filter__value {
+  color: var(--pro-color-primary);
+}
+
+.pro-light-filter__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--pro-color-primary);
+  border-radius: 50%;
+}
+
+.pro-light-filter__icon {
+  color: var(--pro-color-text-placeholder);
+}
+
+.pro-light-filter__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pro-light-filter__footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------ ModalForm / DrawerForm */
+
+.pro-overlay-form__trigger {
+  display: inline-block;
+}
+
+/* The footer buttons live in a detached pair so the overlay can drive them; never painted. */
+.pro-overlay-form__hidden-actions {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ StepsForm */
+
+.pro-steps-form__body {
+  margin-top: 24px;
+}
+
+.pro-steps-form__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.pro-steps-form--vertical {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.pro-steps-form--vertical .el-steps {
+  flex: 0 0 200px;
+}
+
+.pro-steps-form--vertical .pro-steps-form__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------------ upload / misc */
+
+.pro-upload--dragger .pro-upload__hint {
+  padding: 12px;
+  color: var(--pro-color-text-placeholder);
+  text-align: center;
+}
+
+.pro-upload__icon {
+  font-size: 24px;
+}

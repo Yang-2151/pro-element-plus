@@ -1,0 +1,52 @@
+:root {
+  --pro-doc-radius: 8px;
+  --pro-doc-border: var(--el-border-color);
+}
+
+.VPDoc.has-aside .content-container {
+  max-width: 1024px !important;
+}
+
+.pro-doc-demo {
+  margin: 24px 0;
+  border: 1px solid var(--pro-doc-border);
+  border-radius: var(--pro-doc-radius);
+  overflow: hidden;
+}
+
+.pro-doc-demo__head {
+  padding: 14px 16px 0;
+}
+
+.pro-doc-demo__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.pro-doc-demo__desc {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.pro-doc-demo__body {
+  padding: 16px;
+  overflow: auto;
+}
+
+.pro-doc-demo__body > * {
+  width: 100%;
+}
+
+.pro-doc-demo + div[class*='language-'] {
+  margin-top: -8px;
+  border-radius: 0 0 var(--pro-doc-radius) var(--pro-doc-radius);
+}
+
+/* The API tables in the component pages are wide; let them scroll instead of squeezing. */
+.vp-doc table {
+  display: table;
+  width: 100%;
+}

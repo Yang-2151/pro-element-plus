@@ -1,0 +1,167 @@
+// ProDescriptions. The body is a real `<table>`: `horizontal` interleaves `th` / `td` in one row,
+// `vertical` stacks a label row over a content row. `is-bordered` puts the grid lines back on.
+
+.pro-descriptions {
+  box-sizing: border-box;
+  color: var(--pro-color-text);
+  font-size: var(--pro-font-size);
+  background: var(--pro-color-bg);
+  border-radius: var(--pro-radius);
+}
+
+.pro-descriptions *,
+.pro-descriptions *::before,
+.pro-descriptions *::after {
+  box-sizing: border-box;
+}
+
+.pro-descriptions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pro-gap);
+  margin-bottom: 16px;
+}
+
+.pro-descriptions__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.pro-descriptions__tooltip {
+  color: var(--pro-color-text-placeholder);
+  cursor: help;
+}
+
+.pro-descriptions__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--pro-gap);
+  color: var(--pro-color-text-secondary);
+}
+
+.pro-descriptions__tools {
+  margin-bottom: 12px;
+}
+
+.pro-descriptions__table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+.pro-descriptions__row {
+  vertical-align: top;
+}
+
+.pro-descriptions__label {
+  width: 1%;
+  color: var(--pro-color-text-secondary);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pro-descriptions__label-text {
+  display: inline-block;
+}
+
+.pro-descriptions__colon {
+  margin-inline: 4px 8px;
+}
+
+.pro-descriptions__content {
+  color: var(--pro-color-text);
+  word-break: break-word;
+}
+
+.pro-descriptions__slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pro-descriptions__empty {
+  padding: 24px 0;
+  color: var(--pro-color-text-placeholder);
+  text-align: center;
+}
+
+.pro-descriptions__loading {
+  padding: 8px 0;
+}
+
+.pro-descriptions__children {
+  margin-top: 16px;
+}
+
+.pro-descriptions__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pro-descriptions__action {
+  color: var(--pro-color-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pro-descriptions__action:hover {
+  opacity: 0.8;
+}
+
+.pro-descriptions__action--delete {
+  color: var(--pro-color-danger);
+}
+
+/* ------------------------------------------------------------------ sizes ---------------- */
+
+.pro-descriptions--size-default .pro-descriptions__label,
+.pro-descriptions--size-default .pro-descriptions__content {
+  padding-block: 10px;
+  padding-inline-end: 16px;
+}
+
+.pro-descriptions--size-small .pro-descriptions__label,
+.pro-descriptions--size-small .pro-descriptions__content {
+  padding-block: 6px;
+  padding-inline-end: 12px;
+  font-size: var(--pro-font-size-sm);
+}
+
+/* ----------------------------------------------------------------- bordered --------------- */
+
+.pro-descriptions--bordered .pro-descriptions__table {
+  border: 1px solid var(--pro-color-border-light);
+  border-radius: var(--pro-radius);
+  overflow: hidden;
+}
+
+.pro-descriptions--bordered .pro-descriptions__label,
+.pro-descriptions--bordered .pro-descriptions__content {
+  border: 1px solid var(--pro-color-border-light);
+  padding-inline: 12px;
+}
+
+.pro-descriptions--bordered .pro-descriptions__label {
+  background: var(--pro-color-bg-page);
+}
+
+.pro-descriptions--bordered .pro-descriptions__colon {
+  display: none;
+}
+
+/* Vertical stacks a label row above its content row, so the colon is the only separator. */
+.pro-descriptions--layout-vertical.pro-descriptions--bordered .pro-descriptions__label {
+  width: auto;
+}
+
+.pro-descriptions.is-vertical .pro-descriptions__label {
+  width: auto;
+}

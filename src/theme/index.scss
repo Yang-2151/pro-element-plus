@@ -1,0 +1,200 @@
+// Design tokens. Every value falls back to the matching Element Plus CSS variable so a
+// consumer that already themed `el-*` gets Pro components themed for free.
+:root {
+  --pro-font-size: var(--el-font-size-base, 14px);
+  --pro-font-size-sm: var(--el-font-size-extra-small, 12px);
+  --pro-radius: var(--el-border-radius-base, 6px);
+  --pro-color-primary: var(--el-color-primary, #409eff);
+  --pro-color-text: var(--el-text-color-primary, #303133);
+  --pro-color-text-secondary: var(--el-text-color-regular, #606266);
+  --pro-color-text-placeholder: var(--el-text-color-placeholder, #a8abb2);
+  --pro-color-border: var(--el-border-color, #dcdfe6);
+  --pro-color-border-light: var(--el-border-color-lighter, #ebeef5);
+  --pro-color-bg: var(--el-bg-color, #ffffff);
+  --pro-color-bg-page: var(--el-fill-color-light, #f5f7fa);
+  --pro-color-header-bg: var(--el-fill-color-light, #f5f7fa);
+  --pro-color-fill: var(--el-fill-color-light, #f5f7fa);
+  --pro-color-success: var(--el-color-success, #67c23a);
+  --pro-color-warning: var(--el-color-warning, #e6a23c);
+  --pro-color-danger: var(--el-color-danger, #f56c6c);
+  --pro-color-info: var(--el-color-info, #909399);
+  --pro-padding: 16px;
+  --pro-padding-sm: 12px;
+  --pro-gap: 12px;
+  --pro-header-height: 56px;
+  --pro-shadow: var(--el-box-shadow-light, 0 1px 4px rgba(0, 0, 0, 0.08));
+}
+
+// ---------------------------------------------------------------- base / shared primitives
+
+.pro-text {
+  color: var(--pro-color-text);
+  word-break: break-word;
+}
+
+.pro-empty-text {
+  color: var(--pro-color-text-placeholder);
+}
+
+.pro-link {
+  color: var(--pro-color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.pro-ellipsis {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.pro-copyable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pro-copy-trigger {
+  color: var(--pro-color-primary);
+  font-size: var(--pro-font-size-sm);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.pro-tag-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.pro-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pro-color-text);
+
+  &.is-badge {
+    gap: 8px;
+  }
+}
+
+.pro-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+
+  &--pulse {
+    position: relative;
+    animation: pro-status-pulse 1.2s infinite;
+  }
+}
+
+@keyframes pro-status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(22, 119, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 119, 255, 0);
+  }
+}
+
+.pro-index-border {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  font-size: var(--pro-font-size-sm);
+  color: var(--pro-color-text-secondary);
+  border: 1px solid var(--pro-color-border);
+  border-radius: var(--pro-radius);
+  background: var(--pro-color-bg);
+}
+
+.pro-code {
+  margin: 0;
+  padding: 8px 10px;
+  max-width: 100%;
+  overflow: auto;
+  font-family: var(--el-font-family-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: var(--pro-font-size-sm);
+  line-height: 1.6;
+  background: var(--pro-color-fill);
+  border-radius: var(--pro-radius);
+}
+
+.pro-image {
+  max-width: 80px;
+  max-height: 48px;
+  object-fit: cover;
+  border-radius: var(--pro-radius);
+  vertical-align: middle;
+}
+
+.pro-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.pro-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pro-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pro-color__block {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid var(--pro-color-border);
+  display: inline-block;
+}
+
+.pro-field--unsupported {
+  color: var(--pro-color-danger);
+  font-size: var(--pro-font-size-sm);
+}
+
+.pro-skeleton-text {
+  display: inline-block;
+  height: 14px;
+  width: 60%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pro-color-fill) 25%, rgba(0, 0, 0, 0.04) 37%, var(--pro-color-fill) 63%);
+  background-size: 400% 100%;
+  animation: pro-skeleton 1.4s ease infinite;
+}
+
+@keyframes pro-skeleton {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
