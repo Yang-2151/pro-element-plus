@@ -15,7 +15,10 @@ export default defineConfig({
     globals: true,
     include: ['tests/**/*.spec.ts'],
     setupFiles: ['tests/setup.ts'],
-    server: { deps: { inline: [/element-plus/] } },
+    // Must stay anchored to node_modules: an unanchored /element-plus/ also matches a checkout
+    // path like `.../pro-element-plus/...` (GitHub Actions), inlining every dependency there is,
+    // Vitest's own runtime included, which silently breaks suite registration.
+    server: { deps: { inline: [/node_modules\/element-plus/] } },
     css: false,
   },
 })
