@@ -19,20 +19,18 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck && pnpm lint && pnpm test
       - run: pnpm build
       - run: node scripts/check-pkg.mjs
 
-      # Scoped public package: `publishConfig` in package.json carries registry + access, so no flags.
-      # `--provenance` needs the id-token permission above.
-      # Auth: keep NPM_TOKEN (an Automation/2FA-bypassing token) in repo secrets, or configure this
-      # workflow as the package's npm "Trusted Publisher" and delete the env block to go tokenless.
+      # Tokenless publish: this repo is configured as the package's npm "Trusted Publisher",
+      # so the id-token permission above authenticates over OIDC and attaches provenance.
+      # No NODE_AUTH_TOKEN and no registry-url on purpose — setup-node's registry-url writes
+      # //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN} into .npmrc, and npm dies with
+      # "Failed to replace env in config" once that variable is gone.
       - name: Publish
         run: npm publish --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
