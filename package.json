@@ -1,6 +1,6 @@
 {
   "name": "@yang-labs/pro-element-plus",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Page-level Vue 3 components built on Element Plus, in the spirit of Ant Design ProComponents.",
   "keywords": [
     "vue",
